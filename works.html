@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Графический дизайн и ранние проекты — untoreable</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Ablay Turekeshov (untoreable) — бренд- и графический дизайнер. Брендинг, айдентика и брендбуки. Алматы.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://untoreabledesign.github.io/">
+<meta property="og:title" content="untoreable — Ablay Turekeshov">
+<meta property="og:description" content="Ablay Turekeshov (untoreable) — бренд- и графический дизайнер. Брендинг, айдентика и брендбуки. Алматы.">
+<meta property="og:image" content="https://untoreabledesign.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="w-hero">
+  <h1><span class="line"><span>Графический</span></span><span class="line"><span>дизайн</span></span><span class="line"><span><em style="font-style:normal;color:var(--mute);font-size:.55em">и ранние проекты</em></span></span></h1>
+  <p class="rv">Графический дизайн до брендинга: презентации, соцсети, таргет, инфографика и стикеры. Нажмите на работу, чтобы открыть её целиком.</p>
+</header>
+<nav class="w-tabs" id="tabs"></nav>
+<main id="secs"></main>
+<footer class="foot" id="contact"></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  const all = [], tabs = document.getElementById('tabs'), secs = document.getElementById('secs');
+  WORKS.forEach(g => {
+    tabs.insertAdjacentHTML('beforeend', `<a href="#${g.id}">${g.title}</a>`);
+    let figs = '';
+    const first = g.first || [];
+    const order = first.concat(Array.from({ length: g.items }, (_, i) => i + 1).filter(k => !first.includes(k)));
+    for (const k of order) {
+      const n = `${g.id}-${String(k).padStart(2, '0')}`;
+      figs += `<figure class="rv" data-i="${all.length}" style="transition-delay:${(k % 4) * 70}ms"><img loading="lazy" src="assets/img/works/${n}-s.webp" alt="${g.title} ${k}"></figure>`;
+      all.push(`assets/img/works/${n}.webp`);
+    }
+    secs.insertAdjacentHTML('beforeend',
+      `<section class="w-sec" id="${g.id}"><header class="rv"><h2>${g.title}</h2><p>${g.note}</p></header>
+        <div class="${g.ratio === 'wide' ? 'wide-grid' : 'masonry'}">${figs}</div></section>`);
+  });
+  secs.addEventListener('click', e => { const f = e.target.closest('figure'); if (f) openLightbox(all, +f.dataset.i); });
+
+  // active tab while scrolling
+  const tio = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) $$('#tabs a').forEach(a => a.classList.toggle('on', a.hash === '#' + en.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  $$('.w-sec').forEach(s => tio.observe(s));
+  observeReveal();
+</script>
+</body>
+</html>

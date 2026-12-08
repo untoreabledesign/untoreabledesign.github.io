@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>untoreable — Ablay Turekeshov, brand & graphic designer</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Ablay Turekeshov (untoreable) — бренд- и графический дизайнер. Брендинг, айдентика и брендбуки. Алматы.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://untoreabledesign.github.io/">
+<meta property="og:title" content="untoreable — Ablay Turekeshov">
+<meta property="og:description" content="Ablay Turekeshov (untoreable) — бренд- и графический дизайнер. Брендинг, айдентика и брендбуки. Алматы.">
+<meta property="og:image" content="https://untoreabledesign.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/intro.css">
+</head>
+<body>
+<section class="intro" id="intro"><div class="stage">
+  <div class="photo">
+    <img src="assets/img/me-full.webp" alt="Ablay Turekeshov">
+    <i class="gs g1"></i><i class="gs g2"></i><i class="gs g3"></i>
+    <div class="barname"></div>
+  </div>
+  <div class="intro-copy">
+    <div class="hero-kicker">Ablay Turekeshov<br><em>brand &amp; graphic designer</em></div>
+    <div class="row">
+      <p><b>Брендинг, айдентика и брендбуки.</b> Строю визуальные системы от идеи и названия до носителей и кампании. Алматы.</p>
+      <div class="scroll-hint"><i></i>Листайте</div>
+    </div>
+  </div>
+  <div class="hint">Scroll</div>
+</div></section>
+
+<div class="marquee"><div id="mq"></div></div>
+
+<div class="section-head" id="cases"><span>Избранные кейсы*</span><span>2026</span></div>
+<ul class="cases" id="caseList"></ul>
+<p class="footnote">* Концептуальные проекты: айдентика разработана самостоятельно, без реального заказчика.</p>
+<div class="float-cover" id="fc"></div>
+
+<div class="section-head"><span>Архив</span><span>2023 — 2026</span></div>
+<section class="works-teaser">
+  <div class="rv">
+    <h2>Графический дизайн<br>и ранние проекты</h2>
+    <p>Презентации, посты для соцсетей, таргет, инфографика и стикеры — то, с чего всё начиналось.</p>
+    <a class="btn" href="works.html">Смотреть архив →</a>
+  </div>
+  <a class="stack rv" href="works.html">
+    <img src="assets/img/works/social-12-s.webp" alt="">
+    <img src="assets/img/works/social-07-s.webp" alt="">
+    <img src="assets/img/works/social-17-s.webp" alt="">
+  </a>
+</section>
+
+<footer class="foot" id="contact"></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script><script src="assets/intro.js"></script>
+<script>
+  const B = window.BRANDS;
+  const names = B.map(b => `<span>${b.name}</span>`).join('');
+  document.getElementById('mq').innerHTML = names + names + names + names;
+
+  const list = document.getElementById('caseList'), fc = document.getElementById('fc');
+  B.forEach((b, i) => {
+    list.insertAdjacentHTML('beforeend',
+      `<li class="case-row rv" style="--c:${b.bg};--cf:${b.fg}"><a href="case.html?b=${b.id}">
+        <span class="n">0${i + 1}</span><h3>${b.name}</h3><span class="k">${b.kind}</span><span class="arr">→</span></a></li>`);
+    fc.insertAdjacentHTML('beforeend', `<img data-id="${b.id}" src="assets/img/${b.id}/${b.cover}-s.webp" alt="">`);
+  });
+
+  const me = document.getElementById('me') || document.createElement('div');
+  addEventListener('mousemove', e => {
+    me.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3));
+    me.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3));
+  });
+
+  // floating cover follows the cursor
+  let tx = 0, ty = 0, x = 0, y = 0;
+  addEventListener('mousemove', e => { tx = e.clientX + 30; ty = e.clientY - 120; });
+  (function f() { x += (tx - x) * .12; y += (ty - y) * .12; fc.style.left = x + 'px'; fc.style.top = y + 'px'; requestAnimationFrame(f); })();
+  $$('.case-row').forEach((row, i) => {
+    row.addEventListener('mouseenter', () => {
+      fc.classList.add('on');
+      $$('img', fc).forEach((im, j) => im.classList.toggle('on', i === j));
+    });
+    row.addEventListener('mouseleave', () => fc.classList.remove('on'));
+  });
+  observeReveal();
+</script>
+</body>
+</html>

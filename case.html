@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кейс — untoreable</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Ablay Turekeshov (untoreable) — бренд- и графический дизайнер. Брендинг, айдентика и брендбуки. Алматы.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://untoreabledesign.github.io/">
+<meta property="og:title" content="untoreable — Ablay Turekeshov">
+<meta property="og:description" content="Ablay Turekeshov (untoreable) — бренд- и графический дизайнер. Брендинг, айдентика и брендбуки. Алматы.">
+<meta property="og:image" content="https://untoreabledesign.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;900&family=Noto+Serif:wght@400&family=Cormorant+Garamond:wght@500&family=Fredoka:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<section class="c-hero" id="hero"><div class="art" id="art"></div>
+  <div class="title"><div><small id="kind"></small></div><div class="tg" id="tg"></div></div>
+</section>
+
+<section class="c-info">
+  <div class="meta rv" id="meta"></div>
+  <div class="rv"><p class="lead" id="lead"></p><p class="note">* Концептуальный проект: айдентика разработана самостоятельно, без реального заказчика. Фото и мокапы созданы с помощью ИИ для визуализации.</p></div>
+</section>
+
+<div class="swatches rv" id="sw"></div>
+<div class="pages" id="pages"></div>
+<a class="next" id="next"></a>
+<footer class="foot" id="contact"></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/hero.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  const B = window.BRANDS;
+  const id = new URLSearchParams(location.search).get('b') || B[0].id;
+  const i = Math.max(0, B.findIndex(b => b.id === id)), b = B[i], nb = B[(i + 1) % B.length];
+  document.title = b.name + ' — untoreable';
+
+  const hero = document.getElementById('hero');
+  hero.style.setProperty('--b-bg', b.bg); hero.style.setProperty('--b-fg', b.fg);
+  document.head.insertAdjacentHTML('beforeend', '<style>' + HERO_CSS + '</style>');
+  const art = document.getElementById('art');
+  art.innerHTML = HERO[b.id]();
+  hero.addEventListener('mousemove', e => {
+    art.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3));
+    art.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3));
+  });
+  document.getElementById('kind').textContent = b.kind + ' · ' + b.year;
+  document.getElementById('tg').innerHTML = b.tagline + '<br><span style="opacity:.6">' + b.sub + '</span>';
+
+  document.getElementById('meta').innerHTML =
+    `<div><span>Бренд</span>${b.name}*</div><div><span>Год</span>${b.year}</div>
+     <div><span>Роль</span>Брендинг, айдентика, брендбук</div><div><span>Шрифты</span>${b.fonts}</div>
+     <div style="grid-column:1/-1"><span>Что сделано</span><ul>${b.scope.map(s => '<li>' + s + '</li>').join('')}</ul></div>`;
+  document.getElementById('lead').textContent = b.text;
+
+  const light = h => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114) > 150; };
+  document.getElementById('sw').innerHTML = b.colors.map(([n, h]) =>
+    `<div style="background:${h};color:${light(h) ? '#111' : '#fff'}"><b>${n}</b>${h}</div>`).join('');
+
+  // pages: rhythm full / half / half
+  const srcs = [], pages = document.getElementById('pages');
+  for (let p = 1; p <= b.pages; p++) {
+    const n = String(p).padStart(2, '0'), full = p % 3 === 1;
+    srcs.push(`assets/img/${b.id}/${n}.webp`);
+    pages.insertAdjacentHTML('beforeend',
+      `<figure class="${full ? 'full' : ''}" data-n="${n} / ${b.pages}" data-i="${p - 1}">
+        <img loading="lazy" decoding="async" src="assets/img/${b.id}/${n}-m.webp"
+          srcset="assets/img/${b.id}/${n}-s.webp 960w, assets/img/${b.id}/${n}-m.webp 1600w, assets/img/${b.id}/${n}.webp 2880w"
+          sizes="${full ? '100vw' : '50vw'}" alt="${b.name} — страница ${p}"></figure>`);
+  }
+  // a lone half at the end spans full width
+  if (b.pages % 3 === 2) pages.lastElementChild.classList.add('full');
+  pages.addEventListener('click', e => { const f = e.target.closest('figure'); if (f) openLightbox(srcs, +f.dataset.i); });
+
+  const nx = document.getElementById('next');
+  nx.href = 'case.html?b=' + nb.id;
+  nx.style.setProperty('--n-bg', nb.bg); nx.style.setProperty('--n-fg', nb.fg);
+  nx.innerHTML = '<span>Следующий кейс</span><h2>' + nb.name + ' →</h2>';
+  observeReveal();
+</script>
+</body>
+</html>
