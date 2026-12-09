@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://untoreabledesign.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;900&family=Noto+Serif:wght@400&family=Cormorant+Garamond:wght@500&family=Fredoka:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;900&family=Noto+Serif:wght@400&family=Cormorant+Garamond:wght@500&family=Fredoka:wght@600;700&family=IBM+Plex+Mono:wght@500&family=Space+Grotesk:wght@700&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -23,7 +23,7 @@
 
 <section class="c-info">
   <div class="meta rv" id="meta"></div>
-  <div class="rv"><p class="lead" id="lead"></p><p class="note">* Концептуальный проект: айдентика разработана самостоятельно, без реального заказчика. Фото и мокапы созданы с помощью ИИ для визуализации.</p></div>
+  <div class="rv"><p class="lead" id="lead"></p><p class="note" id="note">* Концептуальный проект: айдентика разработана самостоятельно, без реального заказчика. Фото и мокапы созданы с помощью ИИ для визуализации.</p></div>
 </section>
 
 <div class="swatches rv" id="sw"></div>
@@ -54,9 +54,10 @@
 
   document.getElementById('meta').innerHTML =
     `<div><span>Бренд</span>${b.name}*</div><div><span>Год</span>${b.year}</div>
-     <div><span>Роль</span>Брендинг, айдентика, брендбук</div><div><span>Шрифты</span>${b.fonts}</div>
+     <div><span>Роль</span>${b.role || 'Брендинг, айдентика, брендбук'}</div><div><span>Шрифты</span>${b.fonts}</div>
      <div style="grid-column:1/-1"><span>Что сделано</span><ul>${b.scope.map(s => '<li>' + s + '</li>').join('')}</ul></div>`;
   document.getElementById('lead').textContent = b.text;
+  if (b.note) document.getElementById('note').textContent = b.note;
 
   const light = h => { const n = parseInt(h.slice(1), 16); return ((n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114) > 150; };
   document.getElementById('sw').innerHTML = b.colors.map(([n, h]) =>

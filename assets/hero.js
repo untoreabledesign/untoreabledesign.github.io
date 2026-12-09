@@ -1,5 +1,22 @@
 // Per-brand animated hero art. Each entry returns markup for .art; styles live in HERO_CSS.
 window.HERO = {
+  dextra() {
+    // 9x9 mark: cyan where Manhattan distance from centre > 3, amber core in the middle
+    let cells = '';
+    for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
+      const d = Math.abs(r - 4) + Math.abs(c - 4);
+      if (d > 0 && d <= 3) continue;
+      const rx = (Math.random() * 2 - 1) * 46, ry = (Math.random() * 2 - 1) * 30;
+      cells += `<i class="${d === 0 ? 'core' : ''}" style="grid-area:${r + 1}/${c + 1};--rx:${rx.toFixed(1)}vw;--ry:${ry.toFixed(1)}vh;--dl:${(d === 0 ? 2.1 : .3 + Math.random() * .9).toFixed(2)}s"></i>`;
+    }
+    const route = 'M-20 760 H260 V620 H520 V700 H860 V470 H1120 V330 H1380 V150 H1640';
+    return `<div class="d-grid"></div>
+      <svg class="d-route" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <path class="d-path" d="${route}"/><circle class="d-dot" r="9" style="offset-path:path('${route}')"/></svg>
+      <div class="d-lvl">// LEVEL 01 &nbsp;/&nbsp; ORDER FROM CHAOS</div>
+      <div class="d-logo"><div class="d-mark">${cells}</div><span class="d-word">dextra</span></div>
+      <div class="d-start">PRESS START ▸</div>`;
+  },
   tamyr() {
     // root pattern: vertical waves whose neighbours cross, like the brandbook pattern
     let p = '';
@@ -49,6 +66,23 @@ window.HERO = {
 
 window.HERO_CSS = `
 .art{--mx:0;--my:0}
+/* Dextra */
+.d-grid{position:absolute;inset:-40px;background-image:linear-gradient(rgba(0,229,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.07) 1px,transparent 1px);background-size:40px 40px;transform:translate(calc(var(--mx)*-20px),calc(var(--my)*-20px))}
+.d-route{position:absolute;inset:0;width:100%;height:100%}
+.d-path{fill:none;stroke:#00E5FF;stroke-width:3;stroke-dasharray:3200;stroke-dashoffset:3200;filter:drop-shadow(0 0 6px #00E5FF);animation:tdraw 3.2s steps(40) forwards .3s}
+.d-dot{fill:#FFB800;filter:drop-shadow(0 0 10px #FFB800);offset-distance:0%;offset-rotate:0deg;animation:dmove 3.2s steps(40) forwards .3s,blink 1s steps(1) infinite 3.5s}
+@keyframes dmove{to{offset-distance:100%}}
+@keyframes blink{50%{opacity:.2}}
+.d-lvl{position:absolute;left:var(--pad);top:96px;font:22px 'VT323',ui-monospace,monospace;letter-spacing:.06em;color:#00E5FF}
+.d-logo{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:clamp(18px,2.4vw,40px)}
+.d-mark{display:grid;grid-template:repeat(9,1fr)/repeat(9,1fr);gap:clamp(2px,.3vw,5px);width:clamp(120px,15vw,240px);aspect-ratio:1}
+.d-mark i{background:#00E5FF;opacity:0;transform:translate(var(--rx),var(--ry)) rotate(90deg);animation:dfly 1.1s steps(8) forwards var(--dl)}
+.d-mark i.core{background:#FFB800;box-shadow:0 0 24px #FFB800;transform:scale(0);animation:dcore .5s steps(4) forwards var(--dl)}
+@keyframes dfly{to{opacity:1;transform:none}}
+@keyframes dcore{to{opacity:1;transform:none}}
+.d-word{font:700 clamp(64px,10vw,170px)/1 'Space Grotesk',var(--sans);letter-spacing:-.04em;color:#E6EAF2;opacity:0;animation:up 1s cubic-bezier(.22,1,.36,1) forwards 2.4s}
+.d-start{position:absolute;left:0;right:0;top:calc(42% + clamp(90px,10vw,160px));text-align:center;font:clamp(24px,2.2vw,34px) 'VT323',ui-monospace,monospace;letter-spacing:.12em;color:#FFD400;visibility:hidden;animation:dvis 0s forwards 2.9s,blink 1.1s steps(1) infinite 2.9s}
+@keyframes dvis{to{visibility:visible}}
 /* Tamyr */
 .t-roots{position:absolute;inset:0;width:100%;height:100%;opacity:.55;transform:translate(calc(var(--mx)*-14px),calc(var(--my)*-10px))}
 .t-roots path{fill:none;stroke:#B9AA90;stroke-width:1;stroke-dasharray:1400;stroke-dashoffset:1400;animation:tdraw 3.6s cubic-bezier(.65,0,.35,1) forwards .4s}
